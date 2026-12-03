@@ -22,6 +22,7 @@ Start a new session, then run `/plain-human-docs` with your task.
 ## Files
 
 - `SKILL.md`: the skill
+- `scripts/humanize_score.py`: measures the humanized score for the report (before and after), from sentence length, AI-tell words, reading ease, and dashes and semicolons
 - `extras/check_facts.py`: optional script that compares two versions and lists missing IDs, links, numbers and must/should/may words
 - `extras/SKILL.v1-original.md`, `SKILL.v2.md`, `SKILL.v3.md`: earlier versions
 
