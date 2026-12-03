@@ -223,7 +223,17 @@ Score the rewrite from 1 to 10 on each line. This comes after checks 1 to 10 and
 | Authenticity | Does it read like a colleague wrote it in plain English, with no tells from Step 2 left? |
 | Density | Can anything still be cut without losing a fact, ID, link or caveat? (10 = nothing can be cut.) |
 
-Below 35 out of 50, or any line below 6: revise and score again. The final total becomes the humanized percentage in the report: total ÷ 50 × 100, rounded to a whole number (41/50 = 82%).
+Below 35 out of 50, or any line below 6: revise and score again. This score is an internal quality gate only. It does not go into the report.
+
+### Measured humanized score
+
+The percentage in the report is measured, not estimated. Save the original and the result as text files in the scratchpad (.txt, HTML inside is fine), then run:
+
+```
+python3 -I <skill dir>/scripts/humanize_score.py BEFORE.txt AFTER.txt
+```
+
+The script scores each text from 0 to 100 on four measured signals: the share of sentences with 20 words or fewer (35%), the AI-tell words and phrases from Step 2 per 100 sentences (30%), Flesch reading ease (20%), and dashes and semicolons per 100 sentences (15%). Its last line is the report line, for example `Humanized: ████████░░ 82% (was 61%)`. Copy that line as it is. Never change the numbers or write a score by hand. If the after score is lower than the before score, revise and run it again.
 
 ## PRDs and specs
 
@@ -321,16 +331,14 @@ After: (Cut the sentence. The section already ends on its last concrete fact.)
 
 ## Report to the user
 
-The report has three lines and nothing more. No bullets, no score table, no lists of changes:
+The report has three lines and nothing more. No bullets, no score table, no lists of changes. Write it as plain Markdown, never inside a code block, so the link is clickable:
 
-```
-Done.
-Draft: <link to the result>
-Humanized: ████████░░ 82%
-```
+Done.<br>
+Draft: [<title of the result>](<link to the result>)<br>
+Humanized: ████████░░ 82% (was 61%)
 
-- Line 2: the draft link (for Confluence, the resumedraft.action?draftId=<id> link), the file path, or for pasted text the rewrite itself.
-- Line 3: the humanized percentage from the self-check score, with a 10-block bar. Each full block (█) is 10%, rounded to the nearest block; the rest are empty blocks (░).
+- Line 2: a Markdown link with the document title as text. For Confluence, use the resumedraft.action?draftId=<id> link. For a local file, link the file path. For pasted text, give the rewrite itself instead of a link.
+- Line 3: the line `humanize_score.py` printed, copied as it is (see "Measured humanized score").
 - All checks from Step 5 still run. They just do not go into the report.
 - Only exception: if a check failed or something blocks the result (a fact could not be kept, a section could not be read, a conflict needs a decision), add one short line that says so.
 - If the user asks for details (what changed, meaning shifts, open questions), give them then.
