@@ -223,7 +223,7 @@ Score the rewrite from 1 to 10 on each line. This comes after checks 1 to 10 and
 | Authenticity | Does it read like a colleague wrote it in plain English, with no tells from Step 2 left? |
 | Density | Can anything still be cut without losing a fact, ID, link or caveat? (10 = nothing can be cut.) |
 
-Below 35 out of 50, or any line below 6: revise and score again. Give the score in the report.
+Below 35 out of 50, or any line below 6: revise and score again. The final total becomes the humanized percentage in the report: total ÷ 50 × 100, rounded to a whole number (41/50 = 82%).
 
 ## PRDs and specs
 
@@ -254,7 +254,8 @@ Writing:
 
 - Create the copy as a new draft page in the same space and under the same parent (draft=true). Title: original title plus a suffix the user chooses, or the next version number (v3 -> v4), or " (plain)" if neither is given.
 - Use HTML, not Markdown, so panels, expands, status macros and column widths survive. Copy data-colwidth and breakout attributes.
-- Very long pages: build the full body in a scratch file section by section, check it, then create the page in one call. If the tool limits body size, create the page with the first sections and add the rest with granular edits.
+- Do not write the page body to a local .html file: it opens a preview the user does not want. Pass the body straight in the create call. If a scratch file is needed, save it as .txt.
+- Very long pages: build the full body in a .txt scratch file section by section, check it, then create the page in one call. If the tool limits body size, create the page with the first sections and add the rest with granular edits.
 - For small follow-up edits on an existing draft, use granular edits (replaceNode, insertNodeAfter, deleteNode) by data-local-id, and keep the local IDs. Run a dryRun first if unsure.
 - Edit the original page in place only when the user asks for it in words. Then still save the original HTML to a scratch file first, so it can be restored.
 - An unpublished draft opens at /wiki/pages/resumedraft.action?draftId=<id>, not at /pages/<id>. Give the user that link.
@@ -320,15 +321,19 @@ After: (Cut the sentence. The section already ends on its last concrete fact.)
 
 ## Report to the user
 
-Keep it short:
+The report has three lines and nothing more. No bullets, no score table, no lists of changes:
 
-1. The mode, and the link to the result (or the file path, or the text itself for pasted text).
-2. What changed, in 3 to 5 bullets (style, not a list of every sentence).
-3. What was kept: content, IDs, links, requirement strength, structure, macros.
-4. The fact check result: "All IDs, links and numbers match", or the list of differences and why. Add any claim whose source is not named (tell 13) and any section you could not cover.
-5. The self-check score (five lines and the total).
-6. Write mode: the inputs you used, and every placeholder or open question that still needs an answer, with the owner if known. Update mode: the list of added, changed and removed sentences, each with its source, and any conflict you did not settle.
-7. Every wording change that could shift meaning, quoted before -> after, with an offer to restore the original.
+```
+Done.
+Draft: <link to the result>
+Humanized: ████████░░ 82%
+```
+
+- Line 2: the draft link (for Confluence, the resumedraft.action?draftId=<id> link), the file path, or for pasted text the rewrite itself.
+- Line 3: the humanized percentage from the self-check score, with a 10-block bar. Each full block (█) is 10%, rounded to the nearest block; the rest are empty blocks (░).
+- All checks from Step 5 still run. They just do not go into the report.
+- Only exception: if a check failed or something blocks the result (a fact could not be kept, a section could not be read, a conflict needs a decision), add one short line that says so.
+- If the user asks for details (what changed, meaning shifts, open questions), give them then.
 
 ## Credits
 
